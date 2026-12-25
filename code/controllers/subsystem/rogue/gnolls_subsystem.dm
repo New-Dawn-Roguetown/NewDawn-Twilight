@@ -15,7 +15,8 @@ SUBSYSTEM_DEF(gnoll_scaling)
 
 /datum/controller/subsystem/gnoll_scaling/proc/unlock_gnoll_scaling()
 	var/players_amt = get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1)
-	if(players_amt < 40)
+	// Only the pack expansion needs high population. Solo slots follow job selection.
+	if(players_amt < GNOLL_PACK_MIN_PLAYERS)
 		addtimer(CALLBACK(src, PROC_REF(unlock_gnoll_scaling)), 6000)
 		return
 
@@ -35,7 +36,7 @@ SUBSYSTEM_DEF(gnoll_scaling)
 	if(!SSgamemode.allow_vote && !isnull(SSgamemode.admin_slots["Gnoll"]))
 		target_slots = max(0, SSgamemode.admin_slots["Gnoll"])
 	else
-		target_slots = gnoll_scaled_slots(mode)
+		target_slots = gnoll_scaled_slots(mode, players_amt)
 	desired_gnoll_slots = target_slots
 
 	// Increase this automatically even if no further people with hunted join.

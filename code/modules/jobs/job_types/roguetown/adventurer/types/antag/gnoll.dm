@@ -55,14 +55,14 @@
 /datum/job/roguetown/gnoll/special_job_check(mob/dead/new_player/player)
 	if(is_storyteller_soft_antag_blocked())
 		return FALSE
-	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40)
+	if(get_dynamic_job_population() < GNOLL_MIN_PLAYERS)
 		return FALSE
 	return ..()
 
 /datum/job/roguetown/gnoll/special_check_latejoin(client/C)
 	if(is_storyteller_soft_antag_blocked())
 		return FALSE
-	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40)
+	if(get_dynamic_job_population() < GNOLL_MIN_PLAYERS)
 		return FALSE
 	return ..()
 
@@ -95,8 +95,7 @@
 		H.AddSpell(F)
 		H.AddSpell(I)
 
-		var/mode = SSgnoll_scaling.get_gnoll_scaling()
-		if(mode == GNOLL_SCALING_DYNAMIC)
+		if(SSgnoll_scaling.get_gnoll_scaling() == GNOLL_SCALING_DYNAMIC && get_dynamic_job_population() >= GNOLL_PACK_MIN_PLAYERS)
 			to_chat(H, span_bignotice("I can expect to be joined by my pack this week. I should wait for them and group up."))
 		else
 			to_chat(H, span_bignotice("Isolated from my pack, I am likely a lone soul this week. I should especially avoid getting killed, and look for my pack next week."))
@@ -122,9 +121,10 @@
 	H.dna.species.custom_base_icon = pelt
 	H.regenerate_icons()
 
-/// Population-scaled gnoll count for a scaling mode, capped at the mode's maximum (DYNAMIC 3, FLAT 2, SINGLE 1,
-/// NONE 0). Scales with population like wretch slots (+1 per 10 players above 40), just clamped lower.
-/proc/gnoll_scaled_slots(mode)
+/// One solo slot on low pop. Pack scaling still uses the storyteller's original population curve.
+/proc/gnoll_scaled_slots(mode, player_count)
+	if(player_count < GNOLL_MIN_PLAYERS)
+		return 0
 	var/max_slots = 0
 	switch(mode)
 		if(GNOLL_SCALING_DYNAMIC)
@@ -135,6 +135,8 @@
 			max_slots = 1
 	if(max_slots <= 0)
 		return 0
+	if(player_count < GNOLL_PACK_MIN_PLAYERS)
+		return 1
 	return SSgamemode.storyteller_scale_slots(max_slots)
 
 /proc/gnollslot_calc()
@@ -142,14 +144,15 @@
 	if(is_storyteller_soft_antag_blocked())
 		result["final_slots"] = 0
 		return result
-	if(SSgamemode.current_storyteller?.preferred_gnoll_mode == GNOLL_SCALING_NONE)
+	if(active_preset()?.preferred_gnoll_mode == GNOLL_SCALING_NONE)
 		result["final_slots"] = 0
 		return result
-	if(get_active_player_count(alive_check = 1, afk_check = 1, human_check = 1) < 40)
-		result["final_slots"] = 0
-		return result
-	var/mode = SSgnoll_scaling ? SSgnoll_scaling.get_gnoll_scaling() : GNOLL_SCALING_SINGLE
-	result["final_slots"] = gnoll_scaled_slots(mode)
+	var/player_count = get_dynamic_job_population()
+	// Avoid locking in a random mode before the storyteller vote is resolved.
+	var/mode = SSgnoll_scaling?.gnoll_scaling_mode
+	if(!mode)
+		mode = (player_count >= GNOLL_PACK_MIN_PLAYERS && SSgnoll_scaling) ? SSgnoll_scaling.get_gnoll_scaling() : GNOLL_SCALING_SINGLE
+	result["final_slots"] = gnoll_scaled_slots(mode, player_count)
 	return result
 
 /proc/gnollslot_update()

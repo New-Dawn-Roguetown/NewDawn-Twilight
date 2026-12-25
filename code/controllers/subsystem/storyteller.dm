@@ -994,7 +994,7 @@ SUBSYSTEM_DEF(gamemode)
 	if(preset.block_soft)
 		misc += "Малые антагонисты отключены (Wretch/Gnoll/Assassin)"
 	else
-		misc += "Лимит Wretch: [preset.wretch_slot_cap][preset.wretch_slot_cap > 5 ? " (масштабируется)" : " (фиксированный)"]"
+		misc += "Лимит Wretch: [preset.wretch_slot_cap]. При онлайне ниже 40 первый слот открывается с 5 игроков, следующие — с 15, 25 и 35. В ходе раунда на каждый дополнительный слот нужен один живой защитник."
 	misc += "Слоты Hag: [preset.hag_slots]"
 	misc += "Dreamwalker: [preset.allow_dreamwalker ? "может выпасть" : "отключён"]"
 	return misc

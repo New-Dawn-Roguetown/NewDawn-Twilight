@@ -1,3 +1,5 @@
+#define GNOLL_MIN_PLAYERS 10
+#define GNOLL_PACK_MIN_PLAYERS 40
 #define GNOLL_SCALING_RANDOM	0 // Mode 0: Default behavior, pick a random mode.
 #define GNOLL_SCALING_DYNAMIC 1 // Mode 1: Guaranteed increase until 3 slots, diminishing chances until 10 slots
 #define GNOLL_SCALING_FLAT	2 // Mode 2: 15% chance, capped at 2 slots
