@@ -1063,9 +1063,14 @@
 /datum/tat_build/proc/build_ui_role_status_for_data(list/build_data)
 	var/bucket = get_role_bucket_from_data(build_data)
 	var/role_name = get_tat_role_class_name(bucket)
-	var/minimum_pq = get_tat_role_min_pq(bucket)
 	var/current_pq = get_owner_playerquality()
+#ifdef USES_PQ
+	var/minimum_pq = get_tat_role_min_pq(bucket)
 	var/missing_pq = max(0, minimum_pq - current_pq)
+#else
+	var/minimum_pq = 0
+	var/missing_pq = 0
+#endif
 	var/pq_locked = missing_pq > 0
 	var/role_text = role_name
 	var/pq_lock_text = null

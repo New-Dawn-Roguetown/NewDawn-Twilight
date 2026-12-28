@@ -63,11 +63,11 @@
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Min PQ: [job.min_pq])"
 		return data
-	#endif
 	if(!isnull(job.max_pq) && (get_playerquality(user.ckey) > job.max_pq))
 		data["unavailable"] = JOB_UNAVAILABLE_PQ
 		data["unavailable_details"] = "(Max PQ: [job.max_pq])"
 		return data
+	#endif
 	var/list/restricted_quirks = job.get_quirk_job_lock_names(src)
 	if(length(restricted_quirks))
 		data["unavailable"] = JOB_UNAVAILABLE_VIRTUESVICE
