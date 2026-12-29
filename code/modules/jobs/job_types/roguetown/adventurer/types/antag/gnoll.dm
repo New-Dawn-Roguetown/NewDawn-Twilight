@@ -144,7 +144,8 @@
 	if(is_storyteller_soft_antag_blocked())
 		result["final_slots"] = 0
 		return result
-	if(active_preset()?.preferred_gnoll_mode == GNOLL_SCALING_NONE)
+	var/datum/storyteller/preset = active_preset()
+	if(preset?.preferred_gnoll_mode == GNOLL_SCALING_NONE)
 		result["final_slots"] = 0
 		return result
 	var/player_count = get_dynamic_job_population()
