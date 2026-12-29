@@ -22,7 +22,7 @@
 		return
 	var/code = LOWER_TEXT(random_string(16, GLOB.hex_characters))
 	SSdiscord.account_link_cache[ckey] = list("discord" = entered_id, "code" = code, "until" = world.time + 5 MINUTES)
-	alert(src, "В течение 5 минут отправь в канал #привязка со своего аккаунта Discord:\n!verify [code]", "Привязка Discord")
+	input(src, "Скопируй команду целиком (Ctrl+A, Ctrl+C) и отправь её в #привязка со своего аккаунта Discord в течение 5 минут.", "Привязка Discord", "!verify [code]") as text|null
 
 /datum/world_topic/nd_verify
 	keyword = "nd_verify"

@@ -339,8 +339,12 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
-	if(SSticker.IsRoundInProgress() && (rank == "Wretch" || rank == "Mercenary")) // TA EDIT
-		update_dynamic_job_slots() // TA EDIT
+	// Recheck the population and occupied slots if the latejoin menu is stale.
+	if(SSticker.IsRoundInProgress())
+		if(rank == "Gnoll")
+			gnollslot_update()
+		else if(rank == "Wretch" || rank == "Mercenary")
+			update_dynamic_job_slots()
 	var/datum/job/selected_job = SSjob.GetJob(rank)
 	// TA EDIT: only force latejoin-specific checks for familytree-controlled royal partner jobs.
 	var/familytree_force_latejoin_check = istype(selected_job, /datum/job/roguetown/lady) || istype(selected_job, /datum/job/roguetown/suitor)

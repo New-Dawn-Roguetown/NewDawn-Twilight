@@ -20,6 +20,7 @@ map jagged_jaw
 endmap
 
 map dun_world
+	default
 	votable
 endmap
 
@@ -28,6 +29,5 @@ map rockhill
 endmap
 
 map deserttown
-	default
 	votable
 endmap
