@@ -83,7 +83,7 @@
 /datum/storyteller/gamemode/no_antag	// DEFAULT (inconclusive-vote fallback)
 	name = "Medium Intensity"
 	vote_desc = "Без крупных антагонистов. Малые антагонисты масштабируются умеренно."
-	desc = "Без крупных антагонистов. Изгои (Wretches) масштабируются обычно: от 5 до 12. До 3 гноллов. Карга (Hag) присутствует. Сноходец (Dreamwalker) может появиться."
+	desc = "Без крупных антагонистов. Изгои (Wretches) масштабируются по онлайну: до 12. До 3 гноллов. Карга (Hag) присутствует. Сноходец (Dreamwalker) может появиться."
 	welcome_text = "Тёплый дневной свет пробуждает вас ото сна..."
 	color_theme = "#2b8c87"
 	// TA EDIT START
@@ -119,13 +119,13 @@
 /datum/storyteller/gamemode/no_antag/small_wretch
 	name = "Low Intensity"
 	vote_desc = "Без крупных антагонистов. Малых антагонистов совсем мало."
-	desc = "Без крупных антагонистов. Изгои (Wretches) фиксированы на 4 слотах. Гноллы не появляются. Карга (Hag) присутствует. Сноходцы (Dreamwalkers) не появляются."
+	desc = "Без крупных антагонистов. До 4 изгоев (Wretches) с учётом онлайна и защиты города. Один гнолл (Gnoll) при онлайне от 10. Карга (Hag) присутствует. Сноходцы (Dreamwalkers) не появляются."
 	welcome_text = "\"Любовь витает в воздухе? Нет же; это пахнут свежеиспечённые пироги на подоконниках!\""
 	color_theme = "#1f6b67"
 	preset_pool = GAMEMODE_POOL_EXTENDED
 	allow_dreamwalker = FALSE
 	lite_antags = null
-	preferred_gnoll_mode = GNOLL_SCALING_NONE
+	preferred_gnoll_mode = GNOLL_SCALING_SINGLE
 	wretch_slot_cap = 4
 	// TA EDIT START
 	highpop_vote_mult = 1

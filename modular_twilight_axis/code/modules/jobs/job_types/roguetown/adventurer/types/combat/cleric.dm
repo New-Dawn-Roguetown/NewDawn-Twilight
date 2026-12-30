@@ -5,7 +5,9 @@
 	outfit = /datum/outfit/job/roguetown/cleric/nightblade
 	traits_applied = list(TRAIT_DODGEEXPERT)
 	min_pq = 30
+#ifdef USES_PQ
 	extra_context = "Minimum PQ Required: 30"
+#endif
 	subclass_stats = list(
 		STATKEY_SPD = 1,
 		STATKEY_WIL = 1,
@@ -180,7 +182,9 @@
 	forbidden_races = list(RACES_CONSTRUCT RACES_OOZE)
 	allowed_patrons = list(/datum/patron/old_god)
 	min_pq = 50
+#ifdef USES_PQ
 	extra_context = "Minimum PQ Required: 50"
+#endif
 	traits_applied = list(
 		TRAIT_IGNOREDAMAGESLOWDOWN,
 		TRAIT_PACIFISM,

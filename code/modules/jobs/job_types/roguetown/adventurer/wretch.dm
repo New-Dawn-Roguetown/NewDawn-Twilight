@@ -148,6 +148,15 @@
 	var/datum/wanted_bounty/bounty = new /datum/wanted_bounty/wretch(H)
 	bounty.ask(H)
 
+/// First outlaw at five ready players. Once play begins each extra one needs a living defender.
+/proc/lowpop_wretch_limit(player_count, living_defenders = null)
+	if(player_count < 5)
+		return 0
+	var/limit = 1 + floor((player_count - 5) / 10)
+	if(!isnull(living_defenders))
+		limit = min(limit, 1 + living_defenders)
+	return limit
+
 /// Returns an assoc list with all intermediate wretch scaling values for admin display.
 /proc/calculate_wretch_scaling(override_player_count)
 	var/list/result = list()
@@ -200,6 +209,17 @@
 		result["final_slots"] = cap
 		return result
 
+	// Keep low-pop rounds within budget even after a major antagonist dies.
+	if(player_count < 40)
+		var/defenders = SSticker.IsRoundInProgress() ? SSgamemode.combat_positions_alive : null
+		var/lowpop_slots = min(cap, lowpop_wretch_limit(player_count, defenders))
+		result["combat_positions_alive"] = defenders
+		result["tier1_slots"] = lowpop_slots
+		result["tier2_extra"] = 0
+		result["antag_death_bonus"] = 0
+		result["final_slots"] = lowpop_slots
+		return result
+
 	// Tier 1: base 5, +1 per 10 players above 40, clamped to cap. (Unchanged preset scaling.)
 	var/slots = 5
 	if(player_count > 40)
@@ -215,13 +235,6 @@
 
 	result["tier2_extra"] = tier2_max
 	result["final_slots"] = max(0, min(slots, cap))
-
-	// TA EDIT BEGIN НЕРФ ЛОУПОП ВРЕТЧИКОВ)))
-	//как же ща сгорит у каких нибудь любителей заходить раз в 3 месяца, вретчей занерфили блин((9
-	if(SSticker.IsRoundInProgress() && player_count < 40)
-		result["combat_positions_alive"] = SSgamemode.combat_positions_alive
-		result["final_slots"] = max(0, min(result["final_slots"], SSgamemode.combat_positions_alive, cap))
-	// TA EDIT END
 
 	// TA EDIT BEGIN
 	var/antag_death_bonus = 0

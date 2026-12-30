@@ -16,7 +16,11 @@
 	cmode_music = "modular_twilight_axis/sound/music/combat_skeleton.ogg"
 	min_pq = 40
 	maximum_possible_slots = 2
+#ifdef USES_PQ
 	extra_context = "You're a SKELETON, be ready to shackle your bones. Minimum PQ Required: 40"
+#else
+	extra_context = "You're a SKELETON, be ready to shackle your bones."
+#endif
 	traits_applied = list(
 		TRAIT_NOHUNGER,
 		TRAIT_NOBREATH,
