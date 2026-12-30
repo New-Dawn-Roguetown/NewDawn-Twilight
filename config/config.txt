@@ -483,7 +483,11 @@ MINUTE_CLICK_LIMIT 400
 ## Send a message with the station name starting a new game. Also required for the notify function
 #CHAT_ANNOUNCE_NEW_GAME
 
-#CHANNEL_ANNOUNCE_NEW_GAME_MESSAGE A new round is beggining!!
+## Optional custom text on server startup, before the round begins.
+#CHANNEL_ANNOUNCE_NEW_GAME_MESSAGE Server starting!
+
+## Optional numeric Discord role ID to mention when play begins (CHAT_ANNOUNCE_NEW_GAME).
+#GAME_ALERT_ROLE_ID
 
 ## Send BYOND joins and leaves to an admin-only TGS channel with this tag.
 #CHAT_CONNECTION_LOG game-connections
