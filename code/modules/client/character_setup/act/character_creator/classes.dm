@@ -10,6 +10,9 @@
 					joblessrole = RETURNTOLOBBY
 			verbose_pref_log_change(user, "notice", "If Role Unavailable", joblessrole == RETURNTOLOBBY ? "Get Random Job" : "Return To Lobby", joblessrole == BERANDOMJOB ? "Get Random Job" : "Return To Lobby")
 			return CHARACTER_ACT_DATA_UPDATE
+		if("set_role_stats")
+			set_role_stats(params, user)
+			return CHARACTER_ACT_DATA_UPDATE
 		if("set_job_preference")
 			if(SSticker.job_change_locked)
 				to_chat(user, span_warning("Try again later, SSticker is busy spawning players."))

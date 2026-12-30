@@ -555,6 +555,75 @@ $default-faith-cult: #6d24a8; //TA EDIT
   );
 }
 
+// Per-character, per-job point buy in the Classes tab.
+.RoleStats {
+  padding: 14px 18px 16px;
+  font-size: 13px;
+
+  &__summary,
+  &__actions,
+  &__stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  &__pool {
+    text-align: right;
+    color: #ead19a;
+    white-space: nowrap;
+
+    strong {
+      font-family: Georgia, serif;
+      font-size: 26px;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(125px, 1fr) 94px 48px 48px 62px 44px 44px 52px;
+    align-items: center;
+    text-align: center;
+    min-height: 37px;
+    border-bottom: 1px solid rgba(209, 171, 112, 0.18);
+    font-variant-numeric: tabular-nums;
+
+    > :first-child {
+      text-align: left;
+    }
+
+    > strong {
+      color: #f2d59f;
+      font: bold 19px Georgia, serif;
+    }
+
+    .Button {
+      margin: 0 2px;
+      padding: 3px 5px;
+      text-align: center;
+    }
+  }
+
+  &__legend {
+    margin-top: 8px;
+    min-height: 27px;
+    font-size: 12px;
+    color: #d3b579;
+    border-top: 1px solid rgba(209, 171, 112, 0.36);
+  }
+
+  &__hint {
+    margin-top: 7px;
+    line-height: 1.35;
+    color: #c1b9ae;
+  }
+
+  &__actions {
+    margin-top: 14px;
+  }
+}
+
 .theme-azure_purple:root {
   @include cs-colors(
     (

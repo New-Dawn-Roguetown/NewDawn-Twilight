@@ -93,7 +93,7 @@
 			rolled_something = TRUE
 			break
 	return list(
-		"name" = H.statpack.name,
+		"name" = H.role_stat_deltas ? "Role point buy" : H.statpack.name,
 		"rolls" = rolls,
 		"wiped" = rolled_something && !LAZYACCESS(H.stat_ledger, BUILD_SOURCE_STATPACK),
 	)

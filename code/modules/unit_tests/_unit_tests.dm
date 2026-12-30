@@ -73,6 +73,7 @@
 #include "reagent_id_typos.dm"
 #include "reagent_recipe_collisions.dm"
 #include "renegade.dm"
+#include "role_stat_buy.dm"
 #include "soft_antag_slots.dm"
 #include "spawn_humans.dm"
 #include "species_whitelists.dm"

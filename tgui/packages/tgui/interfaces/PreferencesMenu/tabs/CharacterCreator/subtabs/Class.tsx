@@ -27,6 +27,7 @@ import {
   ClassPreference,
   type IdentityData,
 } from '../data';
+import { RoleStats } from './RoleStats';
 
 const PRIORITY_BUTTON_SIZE = 16;
 
@@ -61,7 +62,7 @@ export const SubtabClass = () => {
       className="PreferencesMenu__Section__NoChildPadding"
     >
       <Box textAlign="center" italic color="label" py={0.5}>
-        You can preview a class and its subclasses by clicking on its name.
+        Нажмите на название роли для описания, на весы — для выбора характеристик.
       </Box>
       <Stack align="space-between" justify="space-around">
         {COLS.map((col, i) => (
@@ -325,12 +326,13 @@ export const ClassEntry = (props: { cls: Class }) => {
           alignItems: 'start',
           columnGap: '1px',
           display: 'grid',
-          gridTemplateColumns: `minmax(0, 1fr) 13px 13px ${priorityColumnWidth}px`,
+          gridTemplateColumns: `minmax(0, 1fr) 18px 13px 13px ${priorityColumnWidth}px`,
         }}
       >
         <Box style={{ minWidth: 0 }}>
           <ClassTitle cls={cls} />
         </Box>
+        <RoleStats cls={cls} />
         <Tooltip
           content={
             cls.character_slot

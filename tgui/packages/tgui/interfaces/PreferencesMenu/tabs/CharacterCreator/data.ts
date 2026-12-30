@@ -100,7 +100,24 @@ export type Marking = {
 };
 
 // --------------- ClassData ---------------
+export type RoleBuild = {
+  values: Record<string, number>;
+  major: string;
+  minor: string;
+};
+
+export type RoleRules = {
+  slot: number;
+  species: string;
+  stats: { key: string; label: string; race: number; age: number }[];
+  base: number;
+  min: number;
+  max: number;
+  threshold: number;
+};
+
 export type ClassData = {
+  role_stats: RoleRules;
   joblessrole: string;
   classes: Class[];
   donor_boost_visible: BooleanLike;
@@ -109,6 +126,8 @@ export type ClassData = {
 };
 
 export type Class = {
+  stat_budget?: number;
+  stat_build?: RoleBuild | null;
   title: string;
   unavailable: ClassAvailability;
   unavailable_details: string;

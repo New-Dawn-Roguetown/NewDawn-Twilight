@@ -21,6 +21,7 @@
 
 		UNTYPED_LIST_ADD(classes_data, ui_data_for_class(user, job))
 	data["classes"] = classes_data
+	data["role_stats"] = role_stat_ui()
 
 	return data
 
@@ -38,6 +39,10 @@
 	data["preferred_subclass_strict"] = job_subclass_strict[job.title] ? TRUE : FALSE
 	data["character_slot"] = job_characters[job.title] ? job_characters[job.title] : null
 	var/datum/preferences/character_prefs = get_job_prefs(job.title)
+	var/budget = job.role_stat_budget()
+	if(budget)
+		data["stat_budget"] = budget
+		data["stat_build"] = validate_role_stats(character_prefs.role_stat_builds[job.title], budget)
 	if(!data["preferred_subclass"] && (job.has_subprefs || data["has_subclass_preferences"]))
 		var/list/roleprefs = job.get_roleprefs(user.client)
 		var/favorite_advclass = roleprefs?["favorite_advclass"]

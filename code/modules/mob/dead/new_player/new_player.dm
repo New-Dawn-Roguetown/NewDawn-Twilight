@@ -561,6 +561,10 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		is_antag = TRUE
 
 	client.prefs.copy_to(H, antagonist = is_antag)
+	// The assigned job's character slot has already been loaded by AssignRole.
+	var/datum/job/assigned_job = SSjob.GetJob(mind?.assigned_role)
+	if(assigned_job)
+		H.role_stat_deltas = role_stat_deltas(client.prefs.role_stat_builds[assigned_job.title], assigned_job.role_stat_budget())
 	H.dna.update_dna_identity()
 	if(mind)
 		if(transfer_after)

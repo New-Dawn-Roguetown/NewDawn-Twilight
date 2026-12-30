@@ -438,8 +438,8 @@
 		for(var/S in spells)
 			H.mind.AddSpell(new S)
 
-	if(length(job_stats))
-		var/mob/living/carbon/human/tracked = H
+	var/mob/living/carbon/human/tracked = H
+	if(length(job_stats) && !tracked.role_stat_deltas)
 		var/list/snapshot = tracked.snapshot_build()
 		for(var/stat in job_stats)
 			H.change_stat(stat, job_stats[stat])
