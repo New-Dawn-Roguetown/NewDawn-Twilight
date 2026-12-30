@@ -507,8 +507,7 @@ GLOBAL_VAR(restart_counter)
 	embed.description = "История вот-вот начнется на **[map_name]**..."
 	embed.colour = "#B9B28A"
 
-	var/ping_role_id = CONFIG_GET(string/game_alert_role_id)
-	var/datum/tgs_message_content/message = new(ping_role_id ? "<@&[ping_role_id]>": "")
+	var/datum/tgs_message_content/message = new("")
 	message.embed = embed
 
 	send2chat(
@@ -525,20 +524,14 @@ GLOBAL_VAR(restart_counter)
 	if(!announce_channel)
 		return
 
-	var/datum/tgs_chat_embed/structure/embed = new()
-	embed.title = "История началась!"
 	var/map_name = SSmapping?.config?.map_name || "Неизвестно"
-	embed.description = "Карта: **[map_name]**\nИгроков онлайн: [length(GLOB.clients)]"
-	embed.footer = new(GLOB.rogue_round_id)
-	embed.colour = "#79ac78"
+	var/round_label = GLOB.round_id ? "№[GLOB.round_id]" : GLOB.rogue_round_id
+	var/role_id = nd_discord_id(CONFIG_GET(string/game_alert_role_id))
+	var/announcement = "🟢 **New Dawn — раунд [round_label] начался!**\nКарта: **[map_name]**\nИгроков онлайн: [length(GLOB.clients)]"
+	if(role_id)
+		announcement = "<@&[role_id]> [announcement]"
 
-	var/datum/tgs_message_content/message = new("")
-	message.embed = embed
-
-	send2chat(
-		message,
-		announce_channel
-	)
+	send2chat(new /datum/tgs_message_content(announcement), announce_channel)
 
 /world/proc/TgsAnnounceVoteEndRound()
 	if(!TgsAvailable())
