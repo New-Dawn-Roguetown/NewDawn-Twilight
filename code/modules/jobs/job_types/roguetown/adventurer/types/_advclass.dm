@@ -214,11 +214,12 @@
 			H.mind.AddSpell(new spell)
 
 	if(reset_stats)
+		H.role_stat_deltas = null
 		H.record_build_changes(BUILD_SOURCE_JOB, snapshot)
 		H.reset_stats()
 		snapshot = H.snapshot_build()
 
-	if(length(subclass_stats))
+	if(length(subclass_stats) && !H.role_stat_deltas)
 		for(var/stat in subclass_stats)
 			H.change_stat(stat, subclass_stats[stat])
 

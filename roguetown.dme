@@ -3715,6 +3715,7 @@
 #include "code\modules\statpacks\agile.dm"
 #include "code\modules\statpacks\mental.dm"
 #include "code\modules\statpacks\physical.dm"
+#include "code\modules\statpacks\role_stat_buy.dm"
 #include "code\modules\statpacks\wildcard.dm"
 #include "code\modules\surgery\_surgery.dm"
 #include "code\modules\surgery\_surgery_step.dm"

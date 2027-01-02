@@ -105,30 +105,37 @@
 		var/mob/living/carbon/human/H = src
 		H.stat_ledger = null
 
-		if (H.statpack)
+		if(H.role_stat_deltas)
+			var/list/snapshot = H.snapshot_build()
+			for(var/stat in H.role_stat_deltas)
+				H.change_stat(stat, H.role_stat_deltas[stat])
+			H.statpack_rolls = H.role_stat_deltas.Copy()
+			H.record_build_changes(BUILD_SOURCE_STATPACK, snapshot)
+		else if(H.statpack)
 			var/list/snapshot = H.snapshot_build()
 			H.statpack.apply_to_human(H, new_player)
 			H.record_build_changes(BUILD_SOURCE_STATPACK, snapshot)
 		if (H.dna?.species) // LETHALSTONE EDIT: apply our race bonus, if we have one
 			var/datum/species/species = H.dna.species
-			if (species.race_bonus)
+			var/list/ancestry = H.role_stat_deltas ? species.role_stat_race_bonus() : species.race_bonus
+			if (ancestry)
 				var/list/snapshot = H.snapshot_build()
-				for (var/stat in species.race_bonus)
-					var/amt = species.race_bonus[stat]
+				for (var/stat in ancestry)
+					var/amt = ancestry[stat]
 					H.change_stat(stat, amt)
 				H.record_build_changes(BUILD_SOURCE_RACE, snapshot)
-		switch(H.age)
-			if(AGE_MIDDLEAGED)
-				change_stat(STATKEY_SPD, -1)
-				change_stat(STATKEY_WIL, 1)
-				change_stat(STATKEY_LCK, 1)
-			if(AGE_OLD)
-				change_stat(STATKEY_STR, -1)
-				change_stat(STATKEY_SPD, -2)
-				change_stat(STATKEY_PER, -1)
-				change_stat(STATKEY_CON, -2)
-				change_stat(STATKEY_INT, 2)
-				change_stat(STATKEY_LCK, 1)
+		var/list/age_changes = role_age_modifiers(H.age)
+		for(var/stat in age_changes)
+			H.change_stat(stat, age_changes[stat])
+
+/// Shared between the purchase preview and the ordinary spawn path.
+/proc/role_age_modifiers(character_age)
+	switch(character_age)
+		if(AGE_MIDDLEAGED)
+			return list(STATKEY_SPD = -1, STATKEY_WIL = 1, STATKEY_LCK = 1)
+		if(AGE_OLD)
+			return list(STATKEY_STR = -1, STATKEY_SPD = -2, STATKEY_PER = -1, STATKEY_CON = -2, STATKEY_INT = 2, STATKEY_LCK = 1)
+	return list()
 
 /mob/living/proc/get_stat(stat)
 	if(!stat)

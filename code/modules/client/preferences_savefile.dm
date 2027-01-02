@@ -821,6 +821,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		return FALSE
 
 	loaded_slot = slot
+	role_stat_builds = list()
 
 	//Species
 	_load_species(S)
@@ -876,6 +877,18 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["joblessrole"] >> joblessrole
 	//Load prefs
 	S["job_preferences"] >> job_preferences
+	var/list/saved_builds
+	S["role_stat_builds"] >> saved_builds
+	if(islist(saved_builds))
+		for(var/job_title in saved_builds)
+			if(!istext(job_title))
+				continue
+			var/datum/job/role = SSjob.GetJob(job_title)
+			if(!role)
+				continue
+			var/list/build = validate_role_stats(saved_builds[job_title], role.role_stat_budget())
+			if(build)
+				role_stat_builds[job_title] = build
 	S["job_subprefs"] >> job_subprefs
 
 	S["job_characters"] >> job_characters //TA EDIT
@@ -1331,6 +1344,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["joblessrole"]		, joblessrole)
 	//Write prefs
 	WRITE_FILE(S["job_preferences"] , job_preferences)
+	WRITE_FILE(S["role_stat_builds"], role_stat_builds)
 	WRITE_FILE(S["job_subprefs"] , job_subprefs)
 
 	WRITE_FILE(S["job_characters"]  , job_characters) //TA EDIT
